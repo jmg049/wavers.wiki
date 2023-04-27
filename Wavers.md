@@ -3,12 +3,13 @@ Welcome to the wiki for Wavers, a Rust crate for reading and writing wav files.
 # Table of Contents
 1. [Introduction](#Introduction)
 2. [Project Structure](#Project-Structure)
-3. [Using Wavers](#Using-Wavers)
+3. [Anatomy of a wav file](#Anatomy-of-a-wav-file)
+4. [Using Wavers](#Using-Wavers)
     1. [Supported Formats and ``SampleTypes``](##Supported-Formats-and-the``SampleType``-enum)
     2. [WavFile](##WavFile)
     3. [Reading](##Reading)
     4. [Writing](##Writing)
-4. [PyWavers](#PyWavers)
+5. [PyWavers](#PyWavers)
 
 # Introduction
 Wavers is a minimal wav file reader/writing written in Rust. It is minimal in the sense that it only cares about the essential chunks of a wave file when reading and writing, i.e. The ``RIFF``, ``WAVE``, ``fmt `` and ``data`` chunks. These are the only chunks read and written in the current version of Wavers. Wavers can read wav files with other chunks such as ``LIST``, but they get ignored and do not get written.
@@ -30,6 +31,38 @@ The goals of the project are:
 - The library should be minimal in terms of dependencies.
 
 # Project Structure
+The full Wavers project is divided into two main crates, ``Wavers`` and ``PyWavers`` (provides interfacing with Python). ``Wavers`` is the primary crate, containing the core functionality of the project. The project currently has the following modules:
+
+- ``wavers::wave`` => The core of the project. Contains the functionality for reading and writing wav files.
+- ``wavers::sample`` => Contains functionality for representing the available formats and converting between their representations with respect to audio processing.
+- ``wavers::iter`` (Coming soon) => Functionality relating to iterating over a wav file. Will provide functionality for iterating over a wav file in windows and overlapping windows. Should also serve as a mechanism for reducing memory usage, as the idea will be that you only ever load a window at a time. 
+- ``wavers::signal`` (Coming soon) => A module providing audio signal processing functionality such as converting a multi-channel signal to a mono signal, resampling an audio signal, and padding an audio signal.
+
+# Anatomy of a wav file
+The wave file format is a widely supported format for storing digital audio. A wave file uses the Resource Interchange File Format (RIFF) file structure and hence data is organized in chunks as described below. Each chunk contains information about its type and size and can easily be skipped by software that does not understand the specific chunk type.
+
+The chunk types supported and used by Wavers are described below. There are plans to expand the number of supported chunks as time goes on and the library matures.
+
+#### RIFF 
+| Byte Sequence Description | Length(Bytes) | Offset(Bytes) | Description |
+|:---| :---: |:---: |:---|
+| Chunk ID                  | 4             | 0      | The character string "RIFF"|
+| Size| 4 | 4 | The size, in bytes of the chunk|
+| RIFF type ID | 4 | 8 | The character string "WAVE"|
+| Chunks | varying |  12 | The other chunks |
+
+#### fmt (Total bytes = 20 + 4 for the Chunk name)
+| Byte Sequence Description | Length(Bytes) | Offset(Bytes) | Description |
+|:---| :---: |:---: |:---|
+| Chunk ID                  | 4             | 0      | The character string "fmt " (note the space!)|
+| Size| 4 | 4 | The size, in bytes of the chunk|
+| Compression Code | 2 | 6 | The character string "WAVE"|
+| Number of Channels | 2 |  8 | The number of channels in the wav file |
+| Sampling Rate | 4 |  12 | The rate at which the audio is sampled |
+| Byte Rate | 4 |  16 | Bytes per second |
+| Block Align | 2 |  18 | Minimum atomic unit of data |
+| Bits per Sample | 2 |  20 | The number of bits per sample, e.g. PCM_16 has 16 bits |
+
 
 # Using Wavers
 
