@@ -43,7 +43,7 @@ The wave file format is a widely supported format for storing digital audio. A w
 
 The chunk types supported and used by Wavers are described below. There are plans to expand the number of supported chunks as time goes on and the library matures.
 
-#### RIFF 
+#### RIFF  (Total Bytes = 8 + 4 for the Chunk name)
 | Byte Sequence Description | Length(Bytes) | Offset(Bytes) | Description |
 |:---| :---: |:---: |:---|
 | Chunk ID                  | 4             | 0      | The character string "RIFF"|
