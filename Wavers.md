@@ -126,8 +126,8 @@ match write_wav_as(output_fp, &wav_data_i16, SampleType::F32(0.0), sample_rate, 
 
 ```
 
-##``SampleType`` & ``Sample``
-To represent the different possible formats that can be read from a wav file, an enum was used. That enum is given in the code block below and is used to represent the type of a single sample in a wav file.
+## SampleType & Sample
+To represent the different possible formats that can be read from a wav file, an enum was used. That enum is given in the code block below and is used to represent the type of a single sample in a wav file. Rust wav files allow values to be stored within the variants of the enum.
 
 ```rust
 pub enum SampleType {
@@ -138,6 +138,7 @@ pub enum SampleType {
 }
 ```
 Then to allow for easy conversion between the different sample types a rust trait is used. The ``Sample`` trait is given in the code block below. A custom conversion function is necessary for an audio reader/writer as when converting between the likes of ``PCM_16`` and ``Float_32`` one cannot simply cast the 16-bit integer to a 32-bit float, as the range of values for ``PCM_16`` is $-32768$ to $+32768$, while ``Float_32`` is $-1.0$ to $1.0$.
+In combination, the ``SampleType`` enum and ``Sample`` trait allows for each type/format of wav data to be converted easily between the available types. Each variant of ``SampleType`` can have the functions, ``to_i16()``, ``to_i32()``, ``to_f32()`` and ``to_f64()`` called on them to retrieve the value of variant as that type.  
 
 The ``Sample`` trait must be implemented for the types available in ``SampleType``.
 
