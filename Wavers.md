@@ -5,7 +5,7 @@ Welcome to the wiki for Wavers, a Rust crate for reading and writing wav files.
 2. [Project Structure](#Project-Structure)
 3. [Anatomy of a wav file](#Anatomy-of-a-wav-file)
 4. [Using Wavers](#Using-Wavers)
-    1. [Supported Formats and ``SampleTypes``](##Supported-Formats-and-the``SampleType``-enum)
+    1. [SampleType & Sample](##SampleType-&-Sample)
     2. [WavFile](##WavFile)
     3. [Reading](##Reading)
     4. [Writing](##Writing)
