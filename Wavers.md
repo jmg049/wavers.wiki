@@ -39,11 +39,11 @@ The full Wavers project is divided into two main crates, ``Wavers`` and ``PyWave
 - ``wavers::signal`` (Coming soon) => A module providing audio signal processing functionality such as converting a multi-channel signal to a mono signal, resampling an audio signal, and padding an audio signal.
 
 # Anatomy of a wav file
-The wave file format is a widely supported format for storing digital audio. A wave file uses the Resource Interchange File Format (RIFF) file structure and hence data is organized in chunks as described below. Each chunk contains information about its type and size and can easily be skipped by software that does not understand the specific chunk type.
+The wave file format is a widely supported format for storing digital audio. A wave file uses the Resource Interchange File Format (RIFF) file structure and organizes the data in the file in chunks. Each chunk contains information about its type and size and can easily be skipped by software that does not understand the specific chunk type.
 
 The chunk types supported and used by Wavers are described below. There are plans to expand the number of supported chunks as time goes on and the library matures.
 
-#### RIFF  
+#### <u>RIFF</u>  
 Total Bytes = 8 + 4 for the Chunk name + the size of the rest of the file less 8 bytes for the Chunk ID and size.
 
 | Byte Sequence Description | Length(Bytes) | Offset(Bytes) | Description |
@@ -53,7 +53,7 @@ Total Bytes = 8 + 4 for the Chunk name + the size of the rest of the file less 8
 | RIFF type ID | 4 | 8 | The character string "WAVE"|
 | Chunks | $x$ |  12 | The other chunks |
 
-#### fmt 
+#### <u>fmt </u> 
 Total bytes = 20 + 4 for the Chunk name
 | Byte Sequence Description | Length(Bytes) | Offset(Bytes) | Description |
 |:---| :---: |:---: |:---|
@@ -66,7 +66,7 @@ Total bytes = 20 + 4 for the Chunk name
 | Block Align | 2 |  18 | Minimum atomic unit of data |
 | Bits per Sample | 2 |  20 | The number of bits per sample, e.g. PCM_16 has 16 bits |
 
-#### Data Chunk 
+#### <u>Data Chunk</u>
 Total bytes = 4 for the chunk name + 4 for the size and then $x$ bytes for the data.
 | Byte Sequence Description | Length(Bytes) | Offset(Bytes) | Description |
 |:---| :---: |:---: |:---|
@@ -77,9 +77,80 @@ Total bytes = 4 for the chunk name + 4 for the size and then $x$ bytes for the d
 
 
 # Using Wavers
+A [key goal](#Project-Goals) of Wavers was to make an easy-to-use interface for reading and writing wav files. However, Rust is a typed programming language and is pretty strict when it comes to knowing what everything is. On top of this, there are a variety of different types that represent the data, for example, `16-bit integers`` or ``32-bit floats``. Having to get the user to always specify/know the type doesn't further the goal of an easy-to-use interface, but luckily, Rust offers zero-cost abstraction through its  ``traits`` functionality and ``enum`` types. This allows for expressive and efficient code, that works for many different types, without incurring any additional runtime overhead. 
 
-## Supported Formats and the ``SampleType`` enum
+Just in case you just need to see how you can read and write Wavers here's everything in a nutshell
 
+#### Reading
+Channel data is interleaved in the returned vector.
+
+```rust
+use std::path::Path;
+use wavers::{read, SampleType};
+
+let input_fp = Path::new('./my_wav_file.wav')
+//if we know that the wav file is encoded in the desired type, then we don't
+// need to pass the type to function
+let pcm_16_data: Vec<SampleType> = read(input_fp).unwrap();
+
+// As PCM_16 (16-bit integers)
+let pcm_16_data: Vec<SampleType> = read(input_fp, SampleType::I16(0)).unwrap();
+
+// As PCM_32 (32-bit integers)
+let pcm_32_data: Vec<SampleType> = read(input_fp, SampleType::I32(0)).unwrap();
+
+// As FLOAT_32 (32-bit floats)
+let float_32_data: Vec<SampleType> = read(input_fp, SampleType::F32(0.0)).unwrap();
+
+// As FLOAT_64 (64-bit floats)
+let pcm_32_data: Vec<SampleType> = read(input_fp, SampleType::F64(0.0)).unwrap();
+``` 
+
+#### Writing
+
+```rust
+use std::path::Path;
+use wavers::{read, write_wav_as, SampleType};
+
+let input_fp = Path::new("./my_test_wav.wav");
+let wav_data_i16: Vec<SampleType> = read(input_fp, SampleType::I16(0));
+
+// Re-encode it to IEEE 32-bit floats.
+let output_fp = Path::new("./my_test_wav_f32.wav");
+let sample_rate = 16000;
+let n_channels = 1;
+match write_wav_as(output_fp, &wav_data_i16, SampleType::F32(0.0), sample_rate, n_channels) {
+    Ok(()) => println!("Succes"),
+    Err(err) => println!("Failed with err {}", err),
+}
+
+```
+
+##``SampleType`` & ``Sample``
+To represent the different possible formats that can be read from a wav file, an enum was used. That enum is given in the code block below and is used to represent the type of a single sample in a wav file.
+
+```rust
+pub enum SampleType {
+    I16(i16),
+    I32(i32),
+    F32(f32),
+    F64(f64),
+}
+```
+Then to allow for easy conversion between the different sample types a rust trait is used. The ``Sample`` trait is given in the code block below. A custom conversion function is necessary for an audio reader/writer as when converting between the likes of ``PCM_16`` and ``Float_32`` one cannot simply cast the 16-bit integer to a 32-bit float, as the range of values for ``PCM_16`` is $-32768$ to $+32768$, while ``Float_32`` is $-1.0$ to $1.0$.
+
+The ``Sample`` trait must be implemented for the types available in ``SampleType``.
+
+```rust
+pub trait Sample {
+    fn convert_to_i16(self) -> i16;
+    fn convert_to_i32(self) -> i32;
+    fn convert_to_f32(self) -> f32;
+    fn convert_to_f64(self) -> f64;
+}
+
+```
+Now that we know how 
 ## WavFile
 
 ## Reading
