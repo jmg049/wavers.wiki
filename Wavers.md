@@ -77,7 +77,7 @@ Total bytes = 4 for the chunk name + 4 for the size and then $x$ bytes for the d
 
 
 # Using Wavers
-A [key goal](#Project-Goals) of Wavers was to make an easy-to-use interface for reading and writing wav files. However, Rust is a typed programming language and is pretty strict when it comes to knowing what everything is. On top of this, there are a variety of different types that represent the data, for example, `16-bit integers`` or ``32-bit floats``. Having to get the user to always specify/know the type doesn't further the goal of an easy-to-use interface, but luckily, Rust offers zero-cost abstraction through its  ``traits`` functionality and ``enum`` types. This allows for expressive and efficient code, that works for many different types, without incurring any additional runtime overhead. 
+A [key goal](#Project-Goals) of Wavers was to make an easy-to-use interface for reading and writing wav files. However, Rust is a typed programming language and is pretty strict when it comes to knowing what everything is. On top of this, there are a variety of different types that represent the data, for example, ``16-bit integers`` or ``32-bit floats``. Having to get the user to always specify/know the type doesn't further the goal of an easy-to-use interface, but luckily, Rust offers zero-cost abstraction through its  ``traits`` functionality and ``enum`` types. This allows for expressive and efficient code, that works for many different types, without incurring any additional runtime overhead. 
 
 Just in case you just need to see how you can read and write Wavers here's everything in a nutshell
 
