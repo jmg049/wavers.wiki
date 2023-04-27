@@ -43,25 +43,37 @@ The wave file format is a widely supported format for storing digital audio. A w
 
 The chunk types supported and used by Wavers are described below. There are plans to expand the number of supported chunks as time goes on and the library matures.
 
-#### RIFF  (Total Bytes = 8 + 4 for the Chunk name)
+#### RIFF  
+Total Bytes = 8 + 4 for the Chunk name + the size of the rest of the file less 8 bytes for the Chunk ID and size.
+
 | Byte Sequence Description | Length(Bytes) | Offset(Bytes) | Description |
 |:---| :---: |:---: |:---|
 | Chunk ID                  | 4             | 0      | The character string "RIFF"|
 | Size| 4 | 4 | The size, in bytes of the chunk|
 | RIFF type ID | 4 | 8 | The character string "WAVE"|
-| Chunks | varying |  12 | The other chunks |
+| Chunks | $x$ |  12 | The other chunks |
 
-#### fmt (Total bytes = 20 + 4 for the Chunk name)
+#### fmt 
+Total bytes = 20 + 4 for the Chunk name
 | Byte Sequence Description | Length(Bytes) | Offset(Bytes) | Description |
 |:---| :---: |:---: |:---|
 | Chunk ID                  | 4             | 0      | The character string "fmt " (note the space!)|
 | Size| 4 | 4 | The size, in bytes of the chunk|
-| Compression Code | 2 | 6 | The character string "WAVE"|
+| Compression Code | 2 | 6 | Indicates the format of the wav file, e.g. PCM = 1 and IEEE Float = 3|
 | Number of Channels | 2 |  8 | The number of channels in the wav file |
 | Sampling Rate | 4 |  12 | The rate at which the audio is sampled |
 | Byte Rate | 4 |  16 | Bytes per second |
 | Block Align | 2 |  18 | Minimum atomic unit of data |
 | Bits per Sample | 2 |  20 | The number of bits per sample, e.g. PCM_16 has 16 bits |
+
+#### Data Chunk 
+Total bytes = 4 for the chunk name + 4 for the size and then $x$ bytes for the data.
+| Byte Sequence Description | Length(Bytes) | Offset(Bytes) | Description |
+|:---| :---: |:---: |:---|
+| Chunk ID                  | 4             | 0      | The character string "data" |
+| size | 4 | 4 | The size of the data in bytes |
+| data | $x$ | 8 | The encoded audio data |
+
 
 
 # Using Wavers
