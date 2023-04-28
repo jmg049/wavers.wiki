@@ -5,10 +5,10 @@ Welcome to the wiki for Wavers, a Rust crate for reading and writing wav files.
 2. [Project Structure](#Project-Structure)
 3. [Anatomy of a wav file](#Anatomy-of-a-wav-file)
 4. [Using Wavers](#Using-Wavers)
-    1. [SampleType & Sample](##SampleType-&-Sample)
-    2. [WavFile](##WavFile)
-    3. [Reading](##Reading)
-    4. [Writing](##Writing)
+    1. [SampleType & Sample](#SampleType-&-Sample)
+    2. [WavFile](#WavFile)
+    3. [Reading](#Reading)
+    4. [Writing](#Writing)
 5. [PyWavers](#PyWavers)
 
 # Introduction
@@ -151,8 +151,17 @@ pub trait Sample {
 }
 
 ```
-Now that we know how 
+Now that we can represent the individual samples of a wav file we need to represent the wav file itself. Introducing the ``wavers::wave::WavFile`` struct.
+
 ## WavFile
+Wavers represents a wav file as the format chunk, the underlying byte data and the current seek position. The data is a heap-allocated array owned by the ``WavFile`` struct. The ``wavers::wave::FmtChunk`` struct just contains the fields [outlined above](#fmt-)
+```rust 
+pub struct WavFile {
+    pub fmt_chunk: FmtChunk,
+    pub data: Box<[u8]>,
+    pub seek_pos: u64,
+}
+```
 
 ## Reading
 
