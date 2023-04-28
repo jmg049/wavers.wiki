@@ -162,9 +162,56 @@ pub struct WavFile {
     pub seek_pos: u64,
 }
 ```
+There are three ways of creating a ``WavFile``:
+1. Manually, using ``WavFile::new(fmt_chunk: FmtChunk, data: Box<[u8]>, seek_pos: u64)``, or
+2. From a file path, ``WavFile::from_file(fp: &Path)``, or
+3. From existing wav data, ``WavFile::from_data(data: Array2<SampleType>, sample_rate: i32)``.
+
+In the current implementation of Wavers, when using the ``from_file`` function the full wav data is read from the file and stored on the heap. This will likely change in future to a lazy approach where data is only loaded when needed. 
+
+If you only need information relating to the format of the file, for example, the sample rate, number of channels or duration, then they can be determined without reading the entire file. See [Helper Functions](#helper-functions) for more details.
+
+Now that the wav file has been loaded the data can be fully read or be written as the desired type.
 
 ## Reading
+Wavers offers many ways to read the sample data contained within a wav file. These options include:
+1. Reading the wav file in its native encoding. The type is inferred from the ``CompressionFormat`` and ``Bits per Sample`` fields of the wav header.
+2. Reading the wav file as a particular, supported, type. The user passes the desired ``SampleType`` to the function.
+3. Read the wav file, as a specified or unspecified type, in one step by using the ``wavers::read`` function.
+
+```rust
+use std::path::Path;
+use wavers::{WavFile, SampleType, read};
+
+fn main() {
+    let input_fp = Path::new("./my_test_wav.wav");
+    let wav_file = WavFile::from_path(input_fp).unwrap();
+    // 1. Read using defaults
+    let wav_data_default_format = wav_file.read(None);
+    // 2. Read as a specific type
+    let wav_data_as_f32 = wav_file.read(Some(SampleType::F32(0.0)));
+    // 3. Read without creating a WavFile
+    let wav_data_default_format = read(input_fp, None).unwrap();
+    let wav_data_as_i16 = read(input_fp, Some(SampleType::I16(0)).unwrap();
+}
+```
+By opting for methods 1 and 2, which explicitly create a ``WavFile`` variable, it is easy to re-decode the data as another ``SampleType``. However, to achieve this with the last method is not much more work at all and can be achieved using the code below.
+
+```rust
+use std::path::Path;
+use wavers::{WavFile, SampleType, read};
+
+fn main() {
+    let input_fp = Path::new("./my_test_wav.wav");
+    let wav_data: Vec<SampleType> = read(input_fp, SampleType::I16(0)).unwrap();
+    // do some other things ...
+    
+    let wav_data = wav_data.iter().map(|sample| sample.convert_to(Some(SampleType::F32(0.0)))).collect::<Vec<_>>();
+``` 
 
 ## Writing
+
+## Helper Functions
+
 
 # PyWavers - Wavers in Python
