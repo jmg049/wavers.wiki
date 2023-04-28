@@ -212,6 +212,9 @@ fn main() {
     let wav_data = wav_data.iter()
                            .map(|sample| sample.convert_to(Some(SampleType::F32(0.0))))
                            .collect::<Vec<_>>();
+
+    // Planned syntax for in-place conversions
+    wav_data.convert_to(SampleType::F32(0.0));
 ``` 
 
 ## Writing
