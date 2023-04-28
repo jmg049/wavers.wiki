@@ -186,10 +186,13 @@ use wavers::{WavFile, SampleType, read};
 fn main() {
     let input_fp = Path::new("./my_test_wav.wav");
     let wav_file = WavFile::from_path(input_fp).unwrap();
+
     // 1. Read using defaults
     let wav_data_default_format = wav_file.read(None);
+
     // 2. Read as a specific type
     let wav_data_as_f32 = wav_file.read(Some(SampleType::F32(0.0)));
+
     // 3. Read without creating a WavFile
     let wav_data_default_format = read(input_fp, None).unwrap();
     let wav_data_as_i16 = read(input_fp, Some(SampleType::I16(0)).unwrap();
@@ -206,7 +209,9 @@ fn main() {
     let wav_data: Vec<SampleType> = read(input_fp, SampleType::I16(0)).unwrap();
     // do some other things ...
     
-    let wav_data = wav_data.iter().map(|sample| sample.convert_to(Some(SampleType::F32(0.0)))).collect::<Vec<_>>();
+    let wav_data = wav_data.iter()
+                           .map(|sample| sample.convert_to(Some(SampleType::F32(0.0))))
+                           .collect::<Vec<_>>();
 ``` 
 
 ## Writing
