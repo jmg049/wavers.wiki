@@ -1,15 +1,15 @@
 Welcome to the wiki for Wavers, a Rust crate for reading and writing wav files.
 
 # Table of Contents
-1. [Introduction](#Introduction)
-2. [Project Structure](#Project-Structure)
-3. [Anatomy of a wav file](#Anatomy-of-a-wav-file)
+1. [Introduction](#introduction)
+2. [Project Structure](#project-structure)
+3. [Anatomy of a wav file](#anatomy-of-a-wav-file)
 4. [Using Wavers](#Using-Wavers)
-    1. [SampleType & Sample](#SampleType-&-Sample)
-    2. [WavFile](#WavFile)
-    3. [Reading](#Reading)
-    4. [Writing](#Writing)
-5. [PyWavers](#PyWavers)
+    1. [SampleType & Sample](#sampletype--sample)
+    2. [WavFile](#wavfile)
+    3. [Reading](#reading)
+    4. [Writing](#writing)
+5. [PyWavers](#pywavers)
 
 # Introduction
 Wavers is a minimal wav file reader/writing written in Rust. It is minimal in the sense that it only cares about the essential chunks of a wave file when reading and writing, i.e. The ``RIFF``, ``WAVE``, ``fmt `` and ``data`` chunks. These are the only chunks read and written in the current version of Wavers. Wavers can read wav files with other chunks such as ``LIST``, but they get ignored and do not get written.
