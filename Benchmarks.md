@@ -7,7 +7,7 @@ Also, the tables in the current version of this document will be replaced with m
 The quickstart Genspeech dataset referred to in these images can be downloaded from [here](https://github.com/QxLabIreland/datasets).
 Some information on the data:
 
-1. Durations are between approximately 5s and 12s.
+1. Durations are between approximately 5s and 14s.
 2. They contain a single (mono) channel.
 3. They are sampled at 16KHz in PCM_16 format.
  
@@ -18,7 +18,7 @@ There is a few stand-out results in terms of execution time. However, it is impo
 
 **Reading => **The first major point to note is the significant difference in execution time for reading the data as an Ndarray versus as a vector. Likely, the Rust compiler is doing the heavy lifting here and during compilation is modifying the code to remove the extra wrapping and then unwrapping. But this doesn't necessarily carry across to the hound versionm _If there's better way of using hound I would love to know_.
 
-Another take-away point from these results is the potential overhead of returning an Ndarray. It warrants further investigation and maybe removing the Ndarray. Maybe the crate just isn't there yet. 
+Another takeaway point from these results is the potential overhead of returning an Ndarray. It warrants further investigation and maybe removing the Ndarray. Maybe the crate just isn't there yet. 
 
 Finally, for reading both i16 and f32, Wavers achieves a faster execution time when compared to hound.
 
