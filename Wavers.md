@@ -81,7 +81,7 @@ A [key goal](#Project-Goals) of Wavers was to make an easy-to-use interface for 
 
 Just in case you just need to see how you can read and write Wavers here's everything in a nutshell
 
-#### Reading
+#### Quick Guide - Reading
 Channel data is interleaved in the returned vector.
 
 ```rust
@@ -106,7 +106,7 @@ let float_32_data: Vec<SampleType> = read(input_fp, SampleType::F32(0.0)).unwrap
 let pcm_32_data: Vec<SampleType> = read(input_fp, SampleType::F64(0.0)).unwrap();
 ``` 
 
-#### Writing
+#### Quick Guide - Writing
 
 ```rust
 use std::path::Path;
@@ -198,7 +198,7 @@ fn main() {
     let wav_data_as_i16 = read(input_fp, Some(SampleType::I16(0)).unwrap();
 }
 ```
-By opting for methods 1 and 2, which explicitly create a ``WavFile`` variable, it is easy to re-decode the data as another ``SampleType``. However, to achieve this with the last method is not much more work at all and can be achieved using the code below.
+By opting for methods 1 and 2, which explicitly create a ``WavFile`` variable, it is easy to re-decode the data as another ``SampleType``. However, achieving this with the last method is not much more work at all and can be achieved using the code below.
 
 ```rust
 use std::path::Path;
@@ -215,11 +215,67 @@ fn main() {
 
     // Planned syntax for in-place conversions
     wav_data.convert_to(SampleType::F32(0.0));
+}
 ``` 
 
 ## Writing
+There are two methods for writing a wav file with Wavers:
+
+1. Writing a ``WavFile`` with its default encoding.
+2. Writing wav data (a vector of samples) as a specific encoding without manually creating a ``WavFile``.
+
+```rust
+use std::path::Path;
+use wavers::{WavFile, SampleType, write_wav_as};
+
+fn main() {
+    let input_fp = Path::new("./my_test_wav.wav");
+    let wav_file = WavFile::from_file(input_fp).unwrap();
+
+    // 1. Write the wav data based on the ``WavFile`` encoding
+    match wav_file.write(Path::new("./my_output_wav.wav")) {
+        Ok(()) => println!("Success"),
+        Err(err) => eprintln!("Failed to write wav file due to {}", err),
+    }
+
+    let wav_data = wav_file.read(None);
+    let sample_rate = 16000;
+    // 2. Write the wav data as a specific type.
+
+    match write_wav_as(Path::new("./my_output_wav.wav"), &wav_data_f32, Some(SampleType::F32(0.0), sample_rate) {
+        Ok(()) => println!("Success"),
+        Err(err) => eprintln!("Failed to write wav file due to {}", err),
+    }
+
+}
+```
 
 ## Helper Functions
+Wavers offers a collection of helper functions which relate to retrieving information about a particular wav file. None of the helper functions described below decode the underlying wav file data, but instead decode the relevant parts of the wav file header. These helper functions do not cover all/most of the fields of a wav file yet. There are plans to extend these functions as the project develops.
 
+The ``SignalInfo`` struct best exemplifies the data which can be retrieved from a wav file by Wavers. The fields stored in the ``SignalInfo`` struct can be retrieved using the ``wavers::signal_info`` function. These fields can also be retrieved individually without using a ``SignalInfo`` struct.
+
+```rust 
+pub struct SignalInfo {
+    pub sample_rate: i32,
+    pub channels: u16,
+    pub bits_per_sample: u16,
+    pub duration: u64,
+}
+```
+
+```rust
+use std::path::Path;
+use wavers::{signal_info, signal_duration, signal_channels, signal_sample_rate};
+
+fn main() {
+    let input_fp = Path::new("./my_test_wav.wav");
+
+    let duration = signal_duration(input_fp).expect("Failed to read file");
+    let channels = signal_channels(input_fp).expect("Failed to read file");
+    let sample_rate = signal_sample_rate(input_fp).expect("Failed to read file");
+    let signal_info = signal_info(input_fp).expect("Failed to read file");
+}
+```
 
 # PyWavers - Wavers in Python
