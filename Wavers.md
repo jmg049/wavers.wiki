@@ -5,6 +5,7 @@ Welcome to the wiki for Wavers, a Rust crate for reading and writing wav files.
 2. [Project Structure](#project-structure)
 3. [Anatomy of a wav file](#anatomy-of-a-wav-file)
 4. [Using Wavers](#Using-Wavers)
+    1. [Quick Guide - Reading & Writing](#quick-guide-reading)
     1. [SampleType & Sample](#sampletype--sample)
     2. [WavFile](#wavfile)
     3. [Reading](#reading)
@@ -29,6 +30,7 @@ The goals of the project are:
 - The library should be well-tested and testing should be a priority before pushing any feature/update/change to main.
 - The library should provide an easy-to-use interface to the user.
 - The library should be minimal in terms of dependencies.
+- It should be possible to expose Wavers to Python to provide a Python package for reading and writing wav files backed by Rust.
 
 # Project Structure
 The full Wavers project is divided into two main crates, ``Wavers`` and ``PyWavers`` (provides interfacing with Python). ``Wavers`` is the primary crate, containing the core functionality of the project. The project currently has the following modules:
@@ -279,3 +281,6 @@ fn main() {
 ```
 
 # PyWavers - Wavers in Python
+A key goal of Wavers is to expose its functionality to Python. This would allow for it to be used by a much wider audience and would provide a typed, mostly-memory safe backend. The goal of providing an easy-to-use interface originated from Python and audio processing packages such as SoundFile and ScipyIO. These packages offer ``read`` and ``write`` functions that allow the use to have to worry about the nitty-gritty types and other low-level aspects like reading/creating a header for a wav file. 
+
+For more information on the PyWavers side of the project please visit
