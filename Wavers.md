@@ -281,6 +281,17 @@ fn main() {
 ```
 
 # PyWavers - Wavers in Python
-A key goal of Wavers is to expose its functionality to Python. This would allow for it to be used by a much wider audience and would provide a typed, mostly-memory safe backend. The goal of providing an easy-to-use interface originated from Python and audio processing packages such as SoundFile and ScipyIO. These packages offer ``read`` and ``write`` functions that allow the use to have to worry about the nitty-gritty types and other low-level aspects like reading/creating a header for a wav file. 
+A key goal of Wavers is to expose its functionality to Python. This would allow for it to be used by a much wider audience and would provide a typed, mostly-memory safe backend. The goal of providing an easy-to-use interface originated from Python and audio processing packages such as SoundFile and ScipyIO. These packages offer ``read`` and ``write`` functions that allow the user to have to worry about the nitty-gritty types and other low-level aspects like reading/creating a header for a wav file. 
 
-For more information on the PyWavers side of the project please visit
+In a nutshell, the Python package works very similarly to the Rust version and like other well-established audio processing packages.
+
+```python
+import numpy as np
+import pywavers as pw
+
+if __name__ == '__main__':
+    data_f32 = pywavers.read('./my_test_wav.wav' dtype=np.float32)
+    pywavers.write('./my_output_test_wav.wav', data_f32, sample_rate=16000, dtype=np.int16)
+```
+
+For more information on the PyWavers side of the project please visit the [PyWavers Github](https://github.com/jmg049/PyWavers).
