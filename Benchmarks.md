@@ -10,7 +10,16 @@ Some information on the data:
 1. Durations are between approximately 5s and 14s.
 2. They contain a single (mono) channel.
 3. They are sampled at 16KHz in PCM_16 format.
- 
+
+## Plain ol' Vector
+![wavers_benchmarks_temp](https://github.com/jmg049/wavers/assets/121042936/a572c5f5-0a42-4ba9-a49e-b0f74010a698)
+
+## With ndarray
+![wavers_ndarray_bench](https://github.com/jmg049/wavers/assets/121042936/f57ade22-33a3-4642-bd90-da4262945d2e)
+
+---
+Everything below is outdated, I am working on gathering an up-to-date version of all benchmarks
+
 ## Execution Time
 ![Screenshot from 2023-04-29 14-59-35](https://user-images.githubusercontent.com/121042936/235309373-c29dbb57-702f-440e-9486-53ffee5ca8b0.png)
 ### Discussion
